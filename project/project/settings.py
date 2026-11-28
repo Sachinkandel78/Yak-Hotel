@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "core",
     "accounts",
     'background_task',
+    "django_celery_beat",
     
 ]
 
@@ -129,3 +130,24 @@ MEDIA_ROOT = "media"
 MEDIA_URL = "media/"
 
 KHALTI_SECRET_KEY = config('KHALTI_SECRET_KEY')
+
+# Celery Configuration
+CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
+CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/1"
+
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+
+CELERY_TIMEZONE = "Asia/Kathmandu"
+CELERY_TASK_TRACK_STARTED = True
+
+# CELERY_BEAT_SCHEDULE = {
+#     "run-every-minute": {
+#         "task": "core.tasks.udpate_popular_menu_items_celery",
+#         "schedule": 60.0,  # every 60 seconds
+#         "args": (),
+#     },
+# }
+
+CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
