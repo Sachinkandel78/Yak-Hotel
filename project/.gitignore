@@ -1,8 +1,27 @@
-__pycache__
+# Python virtual environments
+.venv/
+.venv-wsl/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django
+*.log
 db.sqlite3
-.venv
+
+# Environment variables
 .env
+<<<<<<< HEAD
 env
 venv
 media
 .venv-wsl
+=======
+
+# IDE
+.vscode/
+.idea/
+>>>>>>> c4ea843 (Add Django translation framework)
