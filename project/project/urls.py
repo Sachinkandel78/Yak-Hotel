@@ -13,6 +13,11 @@ from core.views import (home_view,
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
+from rest_framework import routers
+from apis.views import *
+
+router = routers.DefaultRouter()
+router.register(r"menuitems", MenuItemModelViewset, basename="menuitem") 
 
 urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),
@@ -60,6 +65,9 @@ urlpatterns = [
         ),
         name="password_reset_complete",
     ),
+
+    #rest framework
+    path('apis/', include(router.urls)),
 ]
 
 if settings.DEBUG:
