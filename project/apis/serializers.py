@@ -61,4 +61,4 @@ class OrderCreateSerializer(serializers.Serializer):
 class OrderModelSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
-        fields = "__all__"
+        fields = "__all__"  

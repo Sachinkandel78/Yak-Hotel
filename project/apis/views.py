@@ -14,7 +14,7 @@ from rest_framework.response import Response
 class MenuItemModelViewset(viewsets.ModelViewSet):
     queryset = MenuItem.objects.all()
     serializer_class = MenuItemModelSerializer
-    
+     
     
 class OrderCreateAPIView(views.APIView):
     def post(self, request):
