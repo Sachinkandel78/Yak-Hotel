@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{BASE_URL}}/tables/reserve/"
+method: POST
+headers:
+  X-API-Key: "random-jbnjnjnb "
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{ACCESS}}"
+order: 5000

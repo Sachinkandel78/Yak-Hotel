@@ -1,0 +1,8 @@
+name: yak-hotel
+values:
+  - key: ACCESS
+    secret: true
+  - key: REFRESH
+    value: ''
+  - key: BASE_URL
+    value: ''

@@ -31,10 +31,12 @@ INSTALLED_APPS = [
      "django.contrib.humanize",
     "core",
     "accounts",
-    
+
     'background_task',
     "django_celery_beat",
-    
+    "rest_framework",
+    'drf_yasg',
+
 ]
 
 MIDDLEWARE = [
@@ -167,3 +169,14 @@ LANGUAGES = [
 LOCALE_PATHS = [
     BASE_DIR / 'locale',
 ]
+
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ],
+     "DEFAULT_THROTTLE_RATES": {
+        "api_key": "4/m",
+    }
+
+}

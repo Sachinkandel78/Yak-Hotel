@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{BASE_URL}}/token/"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"sachinkandel78@gmail.com\",\r
+
+    \    \"password\": \"ASDFasdf@123\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.environment.set("ACCESS", pm.response.json().access);
+    language: text/javascript
+order: 4000

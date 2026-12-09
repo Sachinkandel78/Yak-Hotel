@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:8000/apis/orders/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"table\":20,\r
+
+    \    \"items\":[\r
+
+    \        {\r
+
+    \            \"menuitem\":3,\r
+
+    \            \"quantity\":9\r
+
+    \r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+order: 3000
