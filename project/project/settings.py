@@ -28,7 +28,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-     "django.contrib.humanize",
+    "django.contrib.humanize",
     "core",
     "accounts",
 
@@ -36,10 +36,12 @@ INSTALLED_APPS = [
     "django_celery_beat",
     "rest_framework",
     'drf_yasg',
+    "debug_toolbar",
 
 ]
 
 MIDDLEWARE = [
+    "debug_toolbar.middleware.DebugToolbarMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -180,3 +182,8 @@ REST_FRAMEWORK = {
     }
 
 }
+INTERNAL_IPS = [
+    # ...
+    "127.0.0.1",
+    # ...
+]
