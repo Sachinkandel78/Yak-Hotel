@@ -1,0 +1,21 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+.venv-wsl/
+venv-wsl/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Git
+.git/
+
+# Environment variables
+.env
+
+# Static files
+staticfiles/

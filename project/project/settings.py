@@ -16,7 +16,7 @@ SECRET_KEY = config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ["*", "https://2adc-2400-74e0-13-3778-b6c6-7605-7f3-4cef.ngrok-free.app"]
 
 
 # Application definition
@@ -31,13 +31,13 @@ INSTALLED_APPS = [
     "django.contrib.humanize",
     "core",
     "accounts",
-
+    
     'background_task',
     "django_celery_beat",
     "rest_framework",
-    'drf_yasg',
+    "drf_yasg",
     "debug_toolbar",
-
+    
 ]
 
 MIDDLEWARE = [
@@ -76,12 +76,23 @@ WSGI_APPLICATION = "project.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.sqlite3",
+#         "NAME": BASE_DIR / "db.sqlite3",
+#     }
+# }
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": config("POSTGRES_DB", default="yak_hotel"),
+        "USER": config("POSTGRES_USER", default="postgres"),
+        "PASSWORD": config("POSTGRES_PASSWORD",),
+        "HOST": config("DB_HOST", default="postgres"),
+        "PORT": config("DB_PORT", default="5432"),
     }
 }
+
 
 
 # Password validation
@@ -138,20 +149,22 @@ MEDIA_URL = "media/"
 
 KHALTI_SECRET_KEY = config('KHALTI_SECRET_KEY')
 
-# Celery Configuration
-CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
-CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/1"
 
-CELERY_ACCEPT_CONTENT = ["json"]
-CELERY_TASK_SERIALIZER = "json"
-CELERY_RESULT_SERIALIZER = "json"
+# Celery
+
+# Celery Configuration
+CELERY_BROKER_URL = "redis://redis:6379/0"
+CELERY_RESULT_BACKEND = "redis://redis:6379/1"
 
 CELERY_TIMEZONE = "Asia/Kathmandu"
 CELERY_TASK_TRACK_STARTED = True
 
+CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
+
+
 # CELERY_BEAT_SCHEDULE = {
 #     "run-every-minute": {
-#         "task": "core.tasks.udpate_popular_menu_items_celery",
+#         "task": "core.tasks.udpate_popular_menu_items",
 #         "schedule": 60.0,  # every 60 seconds
 #         "args": (),
 #     },
@@ -160,16 +173,16 @@ CELERY_TASK_TRACK_STARTED = True
 CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
 USE_I18N = True
 
-LANGUAGE_CODE = 'en'
+LANGUAGE_CODE = "en"
 
 LANGUAGES = [
-    ('en', 'English'),
-    ('ne', 'Nepali'),
+    ("en", "English"),
+    ("ne", "Nepali"),
     ("hi", "Hindi"),
 ]
 
 LOCALE_PATHS = [
-    BASE_DIR / 'locale',
+    BASE_DIR / "locale",
 ]
 
 
@@ -177,11 +190,11 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
-     "DEFAULT_THROTTLE_RATES": {
+    "DEFAULT_THROTTLE_RATES": {
         "api_key": "4/m",
     }
-
 }
+
 INTERNAL_IPS = [
     # ...
     "127.0.0.1",
